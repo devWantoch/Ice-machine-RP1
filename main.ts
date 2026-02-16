@@ -1,5 +1,5 @@
 import { Select } from "@cliffy/prompt";
-import { colors } from "@cliffy/ansi";
+import { colors } from "@cliffy/ansi/colors";
 
 type Flavour = "vanilla" | "chocolate" | "strawberry" | "bubblegum";
 type Topping = "sprinkles" | "chocolate" | "both" | "none";
