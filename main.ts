@@ -23,7 +23,7 @@ let receptacle: Receptacle | undefined;
 
 function outputIceCream(flavour: Flavour, topping: Topping, receptacle: Receptacle) {
   console.log(
-    bold(
+    colors.bold(
       `The machine dispenses a ${format[flavour]} ice-cream in a ${format[receptacle]} with ${format[topping]}`,
     ),
   );
@@ -45,6 +45,9 @@ if (flavour === "bubblegum") {
   receptacle = "cone";
   outputIceCream(flavour, topping, receptacle);
 }
+if (flavour === "strawberry") {
+  flavour = "chocolate";
+}
 
 topping = (await Select.prompt({
   message: "Pick a topping",
@@ -57,12 +60,7 @@ topping = (await Select.prompt({
 })) as Topping;
 
 if (topping === "both") {
-  if (receptacle === "cone") {
     flavour = "vanilla";
-  }
-  topping = "both";
-  receptacle = "cup";
-  outputIceCream(flavour, topping, receptacle);
 }
 
 receptacle = (await Select.prompt({
@@ -75,7 +73,9 @@ receptacle = (await Select.prompt({
 
 if (receptacle === "cup") {
   receptacle = "cone";
+  outputIceCream(flavour, topping, receptacle);
 }
+
 
 if (receptacle === "cone") {
   receptacle = "cup";
